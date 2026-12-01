@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+module current
+
+record StreamWindow { capacity: usize lowWater: usize highWater: usize }
+
+export function chunkSizeValid(size: usize): bool { return size > 0 as usize && size <= 16777216 as usize }
+export function offsetValid(offset: usize, length: usize): bool { return offset <= length }
+export function windowValid(window: StreamWindow): bool { return window.capacity > 0 as usize && window.lowWater <= window.highWater && window.highWater <= window.capacity }
+export function backpressureActive(buffered: usize, window: StreamWindow): bool { return buffered >= window.highWater }
+export function eofReached(read: usize, length: usize): bool { return read >= length }
