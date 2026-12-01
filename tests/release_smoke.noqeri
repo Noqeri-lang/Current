@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+module current_test
+
+export function currentSmoke(): bool {
+    let window = StreamWindow { capacity: 65536 as usize lowWater: 16384 as usize highWater: 49152 as usize }
+    return chunkSizeValid(4096 as usize) && offsetValid(10 as usize, 10 as usize) && windowValid(window) && backpressureActive(60000 as usize, window) && eofReached(10 as usize, 10 as usize)
+}
